@@ -1,0 +1,28 @@
+{
+  "name": "blyx-maintenance-slot",
+  "displayName": "Maintenance Slot for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Track the maintenance window deadline, prevent late starts and flag overrun on completion.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/maintenance_slot.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-maintenance-slot.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

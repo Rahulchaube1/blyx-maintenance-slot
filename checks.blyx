@@ -1,0 +1,30 @@
+use std::cli;
+use vendor::maintenance_slot::maintenance_slot;
+
+fn main() {
+    let mut state = maintenance_slot_start();
+    state = maintenance_slot_step(state, "reserve", 30.0);
+    println!(maintenance_slot_command(state));
+    state = maintenance_slot_step(state, "start", 24.0);
+    println!(maintenance_slot_command(state));
+    state = maintenance_slot_step(state, "finish", 32.0);
+    println!(maintenance_slot_command(state));
+    println!(len(maintenance_slot_step([], "bad", 0.0)));
+    println!(maintenance_slot_command(maintenance_slot_step(maintenance_slot_start(), "unrecognized", 0.0)));
+    println!(len(maintenance_slot_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "reserve");
+    events = args_push(events, "start");
+    events = args_push(events, "finish");
+    println!(maintenance_slot_command(maintenance_slot_replay(events, [30, 24, 32])));
+    let branch_0 = maintenance_slot_step([0, 0, 0], "reserve", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && maintenance_slot_command(branch_0) == "store_end");
+    let branch_1 = maintenance_slot_step([1, 1, 0], "start", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && maintenance_slot_command(branch_1) == "suppress_alerts");
+    let branch_2 = maintenance_slot_step([1, 0, 0], "start", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && maintenance_slot_command(branch_2) == "release_slot");
+    let branch_3 = maintenance_slot_step([2, 0, 0], "finish", 0.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && maintenance_slot_command(branch_3) == "resume_alerts");
+    let branch_4 = maintenance_slot_step([2, 0, 0], "finish", 1.0);
+    println!(at(branch_4, 0) == 4.0 && at(branch_4, 1) == 1.0 && maintenance_slot_command(branch_4) == "record_overrun");
+}

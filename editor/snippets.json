@@ -1,0 +1,27 @@
+{
+  "maintenance_slot_start": {
+    "prefix": "maintenance_slot_start",
+    "body": "maintenance_slot_start()",
+    "description": "Maintenance Slot \u00b7 Track the maintenance window deadline, prevent late starts and flag overrun on completion."
+  },
+  "maintenance_slot_step": {
+    "prefix": "maintenance_slot_step",
+    "body": "maintenance_slot_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Maintenance Slot \u00b7 Track the maintenance window deadline, prevent late starts and flag overrun on completion."
+  },
+  "maintenance_slot_command": {
+    "prefix": "maintenance_slot_command",
+    "body": "maintenance_slot_command(${1:snapshot})",
+    "description": "Maintenance Slot \u00b7 Track the maintenance window deadline, prevent late starts and flag overrun on completion."
+  },
+  "maintenance_slot_replay": {
+    "prefix": "maintenance_slot_replay",
+    "body": "maintenance_slot_replay(${1:events}, ${2:values})",
+    "description": "Maintenance Slot \u00b7 Track the maintenance window deadline, prevent late starts and flag overrun on completion."
+  },
+  "Import maintenance_slot": {
+    "prefix": "use_maintenance_slot",
+    "body": "use vendor::maintenance_slot::maintenance_slot;",
+    "description": "Import the installed Maintenance Slot module"
+  }
+}
