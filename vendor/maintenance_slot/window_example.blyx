@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use maintenance_slot;
+
+fn main() {
+    let initial = maintenance_slot_cursor();
+    let first = maintenance_slot_replay_window(initial, 0, args_push(args_new(), "reserve"), [30.0]);
+    let remaining = args_push(args_push(args_push(args_new(), "reserve"), "start"), "finish");
+    let values = [30.0, 24.0, 32.0];
+    let finished = maintenance_slot_replay_window(first, 0, remaining, values);
+    let repeated = maintenance_slot_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(maintenance_slot_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
